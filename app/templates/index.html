@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Mini Service — Submissions</title>
+  </head>
+  <body>
+    <h1>Submit text</h1>
+    <form method="post" action="/submit">
+      <input name="text" placeholder="Write something..." style="width:400px;" required />
+      <button type="submit">Submit</button>
+    </form>
+
+    <h2>Last 5 submissions</h2>
+    <ul>
+      {% for s in submissions %}
+        <li>{{ s.created_at }} — {{ s.text }}</li>
+      {% endfor %}
+    </ul>
+
+    <p>Metrics endpoint: <a href="/metrics">/metrics</a></p>
+  </body>
+</html>
